@@ -1,5 +1,9 @@
 # Favorites installation and native checks
 
+> **Looking for what still needs testing?** Start with
+> [OPEN-CHECKS.md](OPEN-CHECKS.md). It lists every open native check in the
+> order to run it, with a place to record each result.
+
 Use this checklist to test a build with disposable Markdown documents.
 Windows and macOS acceptance are separate. The HTML preview and automated
 DOM/storage tests do not establish native behavior.
