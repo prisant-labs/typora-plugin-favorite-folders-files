@@ -55,6 +55,7 @@ Install Favorites 0.5.0 on the Mac as in Part A. Update Core to 2.10.96 or newer
 | 2.3 | Switch to **Browse** and expand one folder, then a second one. | Record the prompts per folder. One `/bin/ls` prompt per folder is expected. | [ ] |
 | 2.4 | Expand a third folder, but wait more than ten seconds before clicking **Run Command**. | Record whether the folder lists or shows as unreadable. Browse gives up on a listing after ten seconds. | [ ] |
 | 2.5 | Optional: install the helper as its guide describes, restart Typora, and repeat 2.1 and 2.3. | Record both counts with the helper. Core's own prompts should drop to one or none; the Browse prompts are expected to stay. | [ ] |
+| 2.6 | Run the [Browse listing probe](README.md#browse-listing-probe-macos), and copy its report here or into the pull request that records this part. | The report ends with `RESULT: PASS` or `RESULT: FAIL`. Either answer is useful: it decides whether Browse can list folders without a shell. | [ ] |
 
 Record the Typora version and whether the helper was installed. A copy of the 2.1 and 2.5 counts is also useful on [Core issue 116 (macOS shell prompts)](https://github.com/typora-community-plugin/typora-community-plugin/issues/116).
 
