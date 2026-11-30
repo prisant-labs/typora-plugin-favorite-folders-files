@@ -372,6 +372,30 @@ On macOS:
 15. Record how long a large folder, such as one with 500 entries, takes to
     appear.
 
+#### Browse listing probe (macOS)
+
+Browse lists a macOS folder with one quoted `/bin/ls` through
+`controller.runCommand`, and Typora 1.14.16 and later ask before each one.
+Community Plugin Core 2.10.92 lists folders without a shell through Typora's
+file-tree call, `library.listDocsUnder`. Before Browse can use that call, it
+must answer for folders outside the open folder, and it must list the same
+folders and Markdown files that Browse shows.
+
+[`probes/browse-listing.js`](probes/browse-listing.js) checks both. It lists
+up to six folders with the file-tree call: the open folder, Home, Documents,
+the open folder's parent, **Volumes** and `/`. It then lists each one again
+with Browse's own `ls` and compares the two. The report holds labels, counts,
+key names and timings, but never paths or names.
+
+1. Open a folder in Typora that is not your Home folder.
+2. Open DevTools as in steps 2 and 3 of the [Recent probe](#recent-probe), and
+   paste [`probes/browse-listing.js`](probes/browse-listing.js).
+3. Typora asks before each `ls`, up to six times. Click **Run Command** each
+   time; each command only reads.
+4. Record the report. `RESULT: PASS` means the file-tree call listed the same
+   entries as `ls` for every folder `ls` could read. Note whether the report
+   says the file tree or the open folder changed.
+
 Tab order and root order, on both platforms:
 
 16. In the settings, under **Display → Tab order**, move **Browse** to the top.
