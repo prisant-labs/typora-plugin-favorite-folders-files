@@ -153,7 +153,8 @@ to Community Plugin "vaults", and an FAQ.
 
 - **Windows:** the maintainer has installed and exercised Favorites there,
   including installing it from the Plugin Marketplace. The full
-  [native test checklist](test/native/README.md) is still in progress.
+  [native test checklist](test/native/README.md) is still in progress;
+  [the open native checks](test/native/OPEN-CHECKS.md) list what remains.
 - **macOS:** a supported target. The first run on macOS (0.1.1) found the
   panel squeezed to one side of the sidebar, with Typora's own "Outline"
   header row showing above it. 0.1.2 fixes both, but it has not yet been

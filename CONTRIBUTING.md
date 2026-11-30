@@ -108,8 +108,10 @@ and never go in a public issue.
 
 ## Native testing
 
-[test/native/README.md](test/native/README.md) lists the checks that need
-Typora itself. Use disposable folders with synthetic names. Until a step has
+[test/native/OPEN-CHECKS.md](test/native/OPEN-CHECKS.md) lists every native
+check still open, in the order to run it; start there.
+[test/native/README.md](test/native/README.md) is the full checklist of the
+checks that need Typora itself. Use disposable folders with synthetic names. Until a step has
 been run and recorded, the README, the user guide and the release notes must
 say that the behavior is not yet tested in Typora.
 

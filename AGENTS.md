@@ -8,6 +8,10 @@
 - `docs/` is user-facing only: the user guide, the README images and the
   preview page. Put tester material, such as native checklists and probes,
   under `test/native/`.
+- `test/native/OPEN-CHECKS.md` is the one list of native checks still waiting
+  for a person in Typora. Point the maintainer there for anything to test, add
+  new pending checks there rather than under `_local/`, and remove a part once
+  its results are recorded.
 - `_local/` is private and ignored by Git. Never stage anything from it.
 
 ## Product identity
