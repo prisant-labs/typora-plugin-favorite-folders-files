@@ -46,7 +46,7 @@ Typora 1.14.16 and later on macOS ask "Allow Typora to run this shell command?" 
 
 Favorites' **Browse** runs its own quoted `/bin/ls` for each folder it lists, and the helper does not cover it. This count decides whether Browse should move to a listing that needs no shell. Click **Run Command** for every prompt in this part; each command only reads.
 
-Install Favorites 0.5.0 on the Mac as in Part A. Update Core to 2.10.96 or newer. Do not install the helper yet.
+Install Favorites 0.5.0 on the Mac as in Part A. Update Core to 2.10.97 or newer: on a Mac without the helper, Core 2.10.96 loads no plugins from the global plugins folder ([Core issue 121](https://github.com/typora-community-plugin/typora-community-plugin/issues/121)). Do not install the helper yet. If it is already installed, run `brew services stop typora-helper` and `brew uninstall typora-helper` before step 2.1; stopping the service alone is not enough, because Core still finds the helper and starts it on demand.
 
 | # | Do this | Expect | Result |
 |---|---|---|---|
