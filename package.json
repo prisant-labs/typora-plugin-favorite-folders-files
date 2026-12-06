@@ -62,7 +62,9 @@
   },
   "pnpm": {
     "overrides": {
-      "readdir-glob>minimatch": "^11.0.4"
+      "readdir-glob>minimatch": "^11.0.8",
+      "jsdom>ws": "^8.23.0",
+      "@rollup/plugin-terser>terser": "^5.51.3"
     },
     "onlyBuiltDependencies": [
       "@parcel/watcher",
