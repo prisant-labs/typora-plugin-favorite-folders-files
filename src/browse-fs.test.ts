@@ -128,4 +128,27 @@ describe('Browse on macOS (shell listing)', () => {
       await vi.advanceTimersByTimeAsync(60); await settled
     } finally { vi.useRealTimers() }
   })
+
+  it('accepts a listing answered after 30 seconds under the default timeout, to leave time for Typora\'s Run Command prompt', async () => {
+    vi.useFakeTimers()
+    try {
+      const callHandler = vi.fn((_name: string, _options: unknown, callback: (value: unknown[]) => void) => { setTimeout(() => callback([true, 'alpha/\n', '']), 30000) })
+      const pending = macCommandRunner(() => ({ callHandler }), () => '/')('/bin/ls')
+      await vi.advanceTimersByTimeAsync(30000)
+      await expect(pending).resolves.toEqual({ ok: true, out: 'alpha/\n', error: '' })
+    } finally { vi.useRealTimers() }
+  })
+
+  it('gives up on a silent listing after 60 seconds by default', async () => {
+    vi.useFakeTimers()
+    try {
+      let rejected = false
+      const outcome = macCommandRunner(() => ({ callHandler: vi.fn() }), () => '/')('/bin/ls').then(() => undefined, (error: Error) => { rejected = true; return error })
+      await vi.advanceTimersByTimeAsync(59900)
+      expect(rejected).toBe(false)
+      await vi.advanceTimersByTimeAsync(100)
+      expect(rejected).toBe(true)
+      expect((await outcome)?.message).toMatch(/timed out/)
+    } finally { vi.useRealTimers() }
+  })
 })
