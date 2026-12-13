@@ -191,7 +191,7 @@ Favorites' **Browse** runs its own quoted `/bin/ls` for each folder it lists, an
 | M7 | Expand a third folder, but wait more than sixty seconds before clicking **Run Command**. | Record whether the folder lists or shows as unreadable. Browse gives up on a listing after sixty seconds. | [ ] |
 | M8 | Run the [Browse listing probe](README.md#browse-listing-probe-macos), and copy its report here or into the pull request that records this part. | The report ends with `RESULT: PASS` or `RESULT: FAIL`. Either answer is useful: it decides whether Browse can list folders without a shell. | [ ] |
 
-Record the Typora version and whether the helper was installed. A copy of the M4 and M31 counts is also useful on [Core issue 116 (macOS shell prompts)](https://github.com/typora-community-plugin/typora-community-plugin/issues/116).
+Record the Typora version and whether the helper was installed. A copy of the M4 and M32 counts is also useful on [Core issue 116 (macOS shell prompts)](https://github.com/typora-community-plugin/typora-community-plugin/issues/116).
 
 ### Favorites on the Mac (was Part H)
 
@@ -221,6 +221,7 @@ Click **Run Command** for any `/bin/ls` prompt from Browse. **Cancel** on a Brow
 | M28 | On **Add Favorite**, use **Choose file…** and **Choose folder…**. | Record whether each dialog opens, and whether the file dialog offers only Markdown files. | [ ] |
 | M29 | On the Mac, switch Typora to its default **Github** theme. Look at the selected **Favorites**/**Recent** tab, the selected **Files**/**Folders** option, and the selected **Views** options. | Each one reads as selected, not faded. A saved star is filled. | [ ] |
 | M30 | Repeat the previous step with the **Night** theme. | The same. Selected states read as selected on Github and Night. | [ ] |
+| M31 | In a disposable test folder, create a folder named `Atlas #2` and two Markdown files named `Notes?.md` and `100% Plan.md`. On **Add Favorite**, click **Choose folder…** and pick `Atlas #2`, then click **Choose file…** and pick each file in turn, saving each pick. Then use **Choose folder…** in **Manage Browse roots** (the gear at the end of the **Views** row on **Browse**) to pick `Atlas #2` as a Browse root. | Record, for each pick, whether the saved path matches the name exactly, with nothing cut off at `#` or `?` and no `%` sequence decoded. Record whether any pick was treated as a cancel. | [ ] |
 
 ### Install the helper and count again (was step 2.5, moved to the end)
 
@@ -228,7 +229,7 @@ This step comes last on purpose. The steps above expect `/bin/ls` prompts withou
 
 | # | Do this | Expect | Result |
 |---|---|---|---|
-| M31 | Optional: install the helper as its guide describes, restart Typora, and repeat M4 and M6. | Record both counts with the helper. Core's own prompts should drop to one or none; the Browse prompts are expected to stay. | [ ] |
+| M32 | Optional: install the helper as its guide describes, restart Typora, and repeat M4 and M6. | Record both counts with the helper. Core's own prompts should drop to one or none; the Browse prompts are expected to stay. | [ ] |
 
 ## Coverage table
 
@@ -250,7 +251,7 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | 2.2 | Open the Favorites panel on Favorites, then on Recent | M5 | Carried over unchanged apart from step numbers. |
 | 2.3 | Switch to Browse and expand one folder, then a second one | M6 | Carried over on the Mac. Repeated with the helper in step 2.5. |
 | 2.4 | Expand a third folder and wait before clicking Run Command | M7 | Browse listing timeout step. |
-| 2.5 | Optional: install the helper as its guide describes, resta... | M31 | Moved to the end of the Mac pass, after the former Part H steps, because those expect `/bin/ls` prompts without the helper. |
+| 2.5 | Optional: install the helper as its guide describes, resta... | M32 | Moved to the end of the Mac pass, after the former Part H steps, because those expect `/bin/ls` prompts without the helper. |
 | 2.6 | Run the Browse listing probe(README.md#browse-listing-prob... | M8 | Carried over unchanged apart from step numbers. |
 | A1 | Download plugin.zip from the 0.5.0 release | W1 | Carried over unchanged apart from step numbers. |
 | A2 | Make sure test/vault/.typora/plugins.json contains {"prisa... | W2 | Carried over unchanged apart from step numbers. |
@@ -332,6 +333,7 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | none (new) | Setup for dragging between groups, Mac | M12 | New setup step, as above. |
 | none (new) | Update pill setup, Windows | W63, W64 | New setup steps: a global 0.4.0 install, outside the vault. |
 | none (new) | Mac setup | M1, M2, M3 | New setup steps: Core and Typora versions, helper removed, Favorites 0.5.0 installed. |
+| none (new) | Names with #, ? and % on the Mac choosers | M31 | New step. |
 
 ## Holding section: proposed retirements (JP to decide)
 
