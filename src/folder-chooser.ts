@@ -7,11 +7,38 @@ export type FileChooser = (defaultPath?: string) => Promise<string | undefined>
 export interface WindowsDialogBridge { invoke(command: string, ...args: unknown[]): unknown }
 export interface MacDialogBridge { callHandler(name: string, data: unknown, callback: (result: unknown) => void): void }
 
-/** A file URL from the macOS dialog becomes a path; anything empty is a cancel. */
-function chosenPath(value: unknown): string | undefined {
+const FILE_URL = /^file:\/\//i
+/** One UTF-8 character written as %XX escapes: a byte below 0x80, or a lead byte and its continuation bytes. */
+const ESCAPED_CHARACTER = /%[0-7][0-9a-f]|%[c-d][0-9a-f]%[89ab][0-9a-f]|%e[0-9a-f](?:%[89ab][0-9a-f]){2}|%f[0-7](?:%[89ab][0-9a-f]){3}/gi
+/** A percent-encoded URL holds only printable ASCII, and every % in it starts an escape. */
+const NOT_ENCODED = /[^\x21-\x7e]|%(?![0-9a-f]{2})/i
+
+/** Decodes one escaped character; one that is not valid UTF-8 stays as written, so a pick is never lost. */
+function decodeEscape(escape: string): string {
+  try { return decodeURIComponent(escape) } catch { return escape }
+}
+
+/**
+ * The path inside a file URL, read by hand: `new URL` ends a path at `#` or `?` and throws on a bare `%`.
+ * Only an empty or `localhost` host is local; any other host, or no path, is no choice. Text that cannot
+ * be an encoded URL (a space, a non-ASCII character, or a `%` without two hex digits) is used as written.
+ * Raw `#` and `?` do not count, because `encodeURI` leaves them raw while it escapes spaces.
+ */
+function filePathFromUrl(url: string): string | undefined {
+  const rest = url.replace(FILE_URL, '')
+  const slash = rest.indexOf('/')
+  if (slash < 0) return undefined
+  const host = rest.slice(0, slash).toLowerCase()
+  if (host && host !== 'localhost') return undefined
+  const path = rest.slice(slash)
+  const text = NOT_ENCODED.test(path) ? path : path.replace(ESCAPED_CHARACTER, decodeEscape)
+  return text.includes('\0') ? undefined : text
+}
+
+/** A Windows or macOS path stays exactly as it is; a file URL from the macOS dialog becomes a path; anything empty is a cancel. */
+export function chosenPath(value: unknown): string | undefined {
   if (typeof value !== 'string' || !value) return undefined
-  if (!value.startsWith('file://')) return value
-  try { return decodeURIComponent(new URL(value).pathname) || undefined } catch { return undefined }
+  return FILE_URL.test(value) ? filePathFromUrl(value) : value
 }
 
 /**

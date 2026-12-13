@@ -3,6 +3,17 @@
 All notable changes to Favorites for Typora are recorded here. Versions follow
 [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- **Names with `#`, `?` or `%` stay whole on macOS.** **Choose folder…** and
+  **Choose file…** on **Add Favorite**, and **Choose folder…** for Browse
+  roots, now keep a name that contains `#`, `?` or `%`. Before, when Typora
+  answered with a file URL, the path was cut at `#` or `?`, and a bare `%`
+  made the pick read as cancelled. Windows paths are unchanged. This has not
+  been tried in Typora on macOS yet.
+
 ## 0.5.0 (2026-11-23)
 
 ### Added
