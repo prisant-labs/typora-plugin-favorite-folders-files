@@ -11,7 +11,7 @@ There are two passes: one ordered Windows pass and one ordered Mac pass. Each ru
 - Commit the marked file through a pull request. A Mac can then pull the same file.
 - When a section passes, remove its "not yet tested in Typora" lines from the README, the user guide and the changelog in the same or a later pull request.
 - Report a failure with its step number. A failure in the new-group or dragging sections may justify a patch release.
-- The coverage table near the end maps every old step ID to its new step. Old IDs (1.1 to H15) no longer appear in the passes except where a step names the old check it came from.
+- The coverage table near the end maps every old step ID to its new step. Old IDs (1.1 to H15) no longer appear in the passes except where a section heading or intro names the old part or step it came from.
 
 ## Windows pass
 
@@ -159,7 +159,7 @@ Run this section last. It uses a **global** install and a folder without its own
 
 Run these steps in order on a Mac. The prompt count needs Typora 1.14.16 or later, Core 2.10.97 or later, and `typora-helper` uninstalled.
 
-Three steps need a build that contains two fixes. In the first fix, Browse waits sixty seconds for a macOS folder listing instead of ten. In the second, **Choose folder…** and **Choose file…** keep names with `#`, `?` and `%`. M7 (the sixty-second wait) and M8 (the thirty-second wait) need the first fix. M32 (names with `#`, `?` and `%`) needs the second. The 0.5.0 build from M2 contains neither fix. Use 0.5.1, the first release after 0.5.0, or a local build from `main` after both fixes merge. The 0.5.0 code gives up on a listing after ten seconds. It may also cut a name at `#` or `?`, or treat a name with `%` as a cancel. Record the build you used under **Favorites install**.
+Three steps need a build that contains two fixes. In the first fix, Browse waits sixty seconds for a macOS folder listing instead of ten. In the second, **Choose folder…** and **Choose file…** keep names with `#`, `?` and `%`. M7 (the sixty-second wait) and M8 (the thirty-second wait) need the first fix. M32 (names with `#`, `?` and `%`) needs the second. The 0.5.0 build from M2 contains neither fix. Use 0.5.1, the first release after 0.5.0, or a local build from `main` after both fixes merge, and install it in M2 in place of the 0.5.0 download. A local build from `main` still reads **Installed 0.5.0**, so record which build it is. The 0.5.0 code gives up on a listing after ten seconds. It may also cut a name at `#` or `?`, or treat a name with `%` as a cancel. Record the build you used under **Favorites install**.
 
 | Field | macOS |
 |---|---|
@@ -254,7 +254,7 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | 2.1 | Quit Typora completely, then start it and open a folder | M4 | Carried over on the Mac. Repeated with the helper in M33. |
 | 2.2 | Open the Favorites panel on Favorites, then on Recent | M5 | Carried over unchanged apart from step numbers. |
 | 2.3 | Switch to Browse and expand one folder, then a second one | M6 | Carried over on the Mac. Repeated with the helper in M33. |
-| 2.4 | Expand a third folder and wait before clicking Run Command | M7 | Browse listing timeout step. The wait and the give-up point now say sixty seconds instead of ten, because the build that ships as 0.5.1 waits sixty seconds. |
+| 2.4 | Expand a third folder and wait before clicking Run Command | M7 | Browse listing timeout step. The wait and the give-up point now say sixty seconds instead of ten, because the build that ships as 0.5.1 waits sixty seconds. The Expect cell also points to the build note at the start of the Mac pass. |
 | 2.5 | Optional: install the helper as its guide describes, resta... | M33 | Moved to the end of the Mac pass, after the former Part H steps, because those expect `/bin/ls` prompts without the helper. |
 | 2.6 | Run the Browse listing probe | M9 | Carried over unchanged apart from step numbers. |
 | A1 | Download plugin.zip from the 0.5.0 release | W1 | Carried over unchanged apart from step numbers. |
