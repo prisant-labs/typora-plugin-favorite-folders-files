@@ -1,6 +1,12 @@
 // Renders the README screenshots from the synthetic visual anchor in a headless
-// Chromium browser (Edge or Chrome) over the DevTools protocol. Run after
-// `pnpm prototype:build`, then review every image before committing it.
+// Chromium browser (installed Chrome, or the executable named by SCREENSHOT_BROWSER)
+// over the DevTools protocol. Run after `pnpm prototype:build`, then review every
+// image before committing it.
+//
+// Microsoft Edge is never used: installed Edge can sign a fresh profile in to the
+// Windows user's Microsoft account and sync their browser data into it, so this
+// script avoids Edge entirely. To use another Chromium (for example the one that
+// Playwright downloads), set SCREENSHOT_BROWSER to its executable.
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -29,36 +35,47 @@ export const screenshots = [
   })()` },
 ]
 
+const isEdge = executable => /edge/i.test(path.basename(executable))
+
 export function findBrowser({ env, platform, exists }) {
-  if (env.SCREENSHOT_BROWSER) return env.SCREENSHOT_BROWSER
+  if (env.SCREENSHOT_BROWSER) {
+    if (isEdge(env.SCREENSHOT_BROWSER)) throw new Error('SCREENSHOT_BROWSER names Microsoft Edge, which this script never starts. Install Chrome or point SCREENSHOT_BROWSER at a Chromium executable such as the one Playwright downloads.')
+    return env.SCREENSHOT_BROWSER
+  }
   const candidates = {
     win32: [
-      'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-      'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
       'C:/Program Files/Google/Chrome/Application/chrome.exe',
+      'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
     ],
-    darwin: [
-      '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    ],
-    linux: ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/microsoft-edge'],
+    darwin: ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'],
+    linux: ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'],
   }[platform] ?? []
   return candidates.find(candidate => exists(candidate))
+}
+
+/** Ends the browser and its helper processes; on Windows `child.kill()` alone leaves the helpers running. */
+function endBrowser(child) {
+  if (child.exitCode !== null || child.signalCode !== null) return Promise.resolve()
+  const exited = new Promise(resolve => child.once('exit', resolve))
+  if (process.platform === 'win32' && child.pid) spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' }).on('error', () => child.kill())
+  else child.kill()
+  return Promise.race([exited, sleep(5000)])
 }
 
 const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds))
 
 async function main() {
   const browser = findBrowser({ env: process.env, platform: process.platform, exists: existsSync })
-  if (!browser) throw new Error('No Edge or Chrome found. Set SCREENSHOT_BROWSER to a Chromium-based browser executable.')
+  if (!browser) throw new Error('No Chrome found. Install Google Chrome, or set SCREENSHOT_BROWSER to a Chromium executable such as the one Playwright downloads.')
   const page = path.join(root, 'docs', 'prototype', 'quick-access.html')
   const output = path.join(root, 'docs', 'images')
   mkdirSync(output, { recursive: true })
   const profile = mkdtempSync(path.join(tmpdir(), 'favorites-screenshots-'))
   const child = spawn(browser, [
-    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
   ], { stdio: 'ignore' })
+  child.on('error', () => {})
   let socket
   try {
     let port
@@ -100,7 +117,7 @@ async function main() {
     await send('Browser.close').catch(() => {})
   } finally {
     socket?.close()
-    child.kill()
+    await endBrowser(child)
     await sleep(500)
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
   }

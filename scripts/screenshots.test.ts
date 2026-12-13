@@ -23,8 +23,19 @@ describe('README screenshots', () => {
 
   it('prefers an explicit browser, then a known installation', () => {
     expect(findBrowser({ env: { SCREENSHOT_BROWSER: 'custom-browser' }, platform: 'win32', exists: () => false })).toBe('custom-browser')
-    const edge = findBrowser({ env: {}, platform: 'win32', exists: path => path.includes('Edge') })
-    expect(edge).toMatch(/msedge\.exe$/)
+    const chrome = findBrowser({ env: {}, platform: 'win32', exists: path => path.includes('Chrome') })
+    expect(chrome).toMatch(/chrome\.exe$/)
     expect(findBrowser({ env: {}, platform: 'linux', exists: () => false })).toBeUndefined()
+  })
+
+  it('never picks Microsoft Edge, even when it is the only browser installed', () => {
+    for (const platform of ['win32', 'darwin', 'linux']) {
+      expect(findBrowser({ env: {}, platform, exists: path => /edge/i.test(path) }), platform).toBeUndefined()
+      const probed: string[] = []
+      findBrowser({ env: {}, platform, exists: path => { probed.push(path); return false } })
+      expect(probed.length, platform).toBeGreaterThan(0)
+      expect(probed.filter(path => /edge/i.test(path)), platform).toEqual([])
+    }
+    expect(() => findBrowser({ env: { SCREENSHOT_BROWSER: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' }, platform: 'win32', exists: () => true })).toThrow(/never starts/)
   })
 })

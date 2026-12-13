@@ -172,7 +172,7 @@ plugin.
 The page records a fingerprint of `src/`, `prototype/`, `package.json`, the
 lockfile, the license and the generator. CI fails if the committed page is not
 current. `scripts/screenshots.mjs` renders the README images from this page in
-Edge or Chrome.
+Chrome (or the Chromium executable named by `SCREENSHOT_BROWSER`).
 
 ## Builds and the release archive
 
