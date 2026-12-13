@@ -188,7 +188,7 @@ Favorites' **Browse** runs its own quoted `/bin/ls` for each folder it lists, an
 | M4 | Quit Typora completely, then start it and open a folder. Count the prompts until the window settles. | Record the count, and the command each prompt shows. | [ ] |
 | M5 | Open the Favorites panel on **Favorites**, then on **Recent**. Open a Favorite. | Record any prompt. None is expected. | [ ] |
 | M6 | Switch to **Browse** and expand one folder, then a second one. | Record the prompts per folder. One `/bin/ls` prompt per folder is expected. | [ ] |
-| M7 | Expand a third folder, but wait more than ten seconds before clicking **Run Command**. | Record whether the folder lists or shows as unreadable. Browse gives up on a listing after ten seconds. | [ ] |
+| M7 | Expand a third folder, but wait more than sixty seconds before clicking **Run Command**. | Record whether the folder lists or shows as unreadable. Browse gives up on a listing after sixty seconds. | [ ] |
 | M8 | Run the [Browse listing probe](README.md#browse-listing-probe-macos), and copy its report here or into the pull request that records this part. | The report ends with `RESULT: PASS` or `RESULT: FAIL`. Either answer is useful: it decides whether Browse can list folders without a shell. | [ ] |
 
 Record the Typora version and whether the helper was installed. A copy of the M4 and M31 counts is also useful on [Core issue 116 (macOS shell prompts)](https://github.com/typora-community-plugin/typora-community-plugin/issues/116).
@@ -249,7 +249,7 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | 2.1 | Quit Typora completely, then start it and open a folder | M4 | Carried over on the Mac. Repeated with the helper in step 2.5. |
 | 2.2 | Open the Favorites panel on Favorites, then on Recent | M5 | Carried over unchanged apart from step numbers. |
 | 2.3 | Switch to Browse and expand one folder, then a second one | M6 | Carried over on the Mac. Repeated with the helper in step 2.5. |
-| 2.4 | Expand a third folder, but wait more than ten seconds befo... | M7 | Browse listing timeout step. |
+| 2.4 | Expand a third folder and wait before clicking Run Command | M7 | Browse listing timeout step. |
 | 2.5 | Optional: install the helper as its guide describes, resta... | M31 | Moved to the end of the Mac pass, after the former Part H steps, because those expect `/bin/ls` prompts without the helper. |
 | 2.6 | Run the Browse listing probe(README.md#browse-listing-prob... | M8 | Carried over unchanged apart from step numbers. |
 | A1 | Download plugin.zip from the 0.5.0 release | W1 | Carried over unchanged apart from step numbers. |
