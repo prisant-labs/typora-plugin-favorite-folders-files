@@ -26,7 +26,7 @@ coding agents alike.
 2. Run `pnpm install --frozen-lockfile`.
 3. For native testing, install Typora 1.4.0 or newer and Typora Community
    Plugin 2.10.21 on Windows or macOS.
-4. `pnpm docs:screenshots` needs Edge or Chrome.
+4. `pnpm docs:screenshots` needs Chrome, or a Chromium executable named by `SCREENSHOT_BROWSER`.
 
 The command table is in the [README](README.md#development).
 

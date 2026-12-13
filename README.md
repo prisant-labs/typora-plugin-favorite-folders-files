@@ -200,7 +200,7 @@ Install dependencies with `pnpm install`. Then:
 | `pnpm build:dev` | Development build |
 | `pnpm install:dev` | Development build installed into the synthetic `test/vault` fixture (does not launch Typora) |
 | `pnpm prototype:build` / `pnpm prototype:check` | Regenerate / verify the visual anchor |
-| `pnpm docs:screenshots` | Regenerate the README screenshots from the visual anchor (needs Edge or Chrome) |
+| `pnpm docs:screenshots` | Regenerate the README screenshots from the visual anchor (needs Chrome, or a Chromium executable named by `SCREENSHOT_BROWSER`) |
 | `pnpm privacy:check` / `pnpm privacy:tracked` | Scan staged files before a commit / every tracked file, as CI does |
 | `pnpm run pack` / `pnpm release:check` | Build and validate `plugin.zip` |
 
