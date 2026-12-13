@@ -14,6 +14,13 @@ All notable changes to Favorites for Typora are recorded here. Versions follow
   made the pick read as cancelled. Windows paths are unchanged. This has not
   been tried in Typora on macOS yet.
 
+### Changed
+
+- **Browse on a Mac now waits up to a minute for a folder listing.** Typora
+  1.14.16 and later ask permission before Favorites can list a folder, and
+  answering that Run Command prompt could take longer than the ten seconds
+  Browse used to wait. This has not been tried in Typora yet.
+
 ## 0.5.0 (2026-11-23)
 
 ### Added
