@@ -122,7 +122,7 @@ These are steps 23 to 27 of [README.md, "Browse"](README.md#browse), plus the id
 | W51 | On **Manage Browse roots**, drag **Home** above your first root. Move **Drives** up one place with its arrow, then hide it with its eye button. | Drives stays in the list, dimmed and marked **Hidden**. | [ ] |
 | W52 | **Save**. | The tree shows Home first, and no Drives. | [ ] |
 | W53 | Show Drives again, and **Save**. | Drives comes back in the same place. | [ ] |
-| W54 | Restart Typora once, after W53. Before you look, set **Views** back to **Outline** and **Items** to **Custom**. | Dragging: The moves and the Custom order from W34 and W35 are kept. Browse roots: The changes from W49 are kept. Root order: The order is kept. | [ ] |
+| W54 | Restart Typora once, after W53. Before you look, set **Views** back to **Outline** and **Items** to **Custom**. | Dragging: The moves and the Custom order from W34 and W35 are kept. Browse roots: The changes from W49 are kept, apart from any that W51 to W53 later changed. If you showed Home again to satisfy W52, hiding Home cannot be confirmed here. Root order: The order is kept. | [ ] |
 | W55 | Open the Favorites panel, select some text in the search box, and wait ten seconds without touching anything. | The selection stays. Nothing in the panel flickers or jumps. | [ ] |
 | W56 | Optional, with the 0.2.0 `plugin.zip`: with Home placed first, expand a folder in a window that runs 0.2.0. | In the newer window, Home and Drives go back to after the roots, and every root is still there. | [ ] |
 
@@ -158,6 +158,8 @@ Run this section last. It uses a **global** install and a folder without its own
 
 Run these steps in order on a Mac. The prompt count needs Typora 1.14.16 or later, Core 2.10.97 or later, and `typora-helper` uninstalled.
 
+Steps M7 (the sixty-second Browse wait) and M31 (names with `#`, `?` and `%`) describe fixes that the 0.5.0 build from M2 does not contain. They need a build that includes those fixes, which is 0.5.1 or a local build from `main` after the two fix branches merge. On 0.5.0, M7 shows the old ten-second limit and M31 shows the old cut-off at `#` or `?`, so record the build you used.
+
 | Field | macOS |
 |---|---|
 | Date | |
@@ -188,7 +190,7 @@ Favorites' **Browse** runs its own quoted `/bin/ls` for each folder it lists, an
 | M4 | Quit Typora completely, then start it and open a folder. Count the prompts until the window settles. | Record the count, and the command each prompt shows. | [ ] |
 | M5 | Open the Favorites panel on **Favorites**, then on **Recent**. Open a Favorite. | Record any prompt. None is expected. | [ ] |
 | M6 | Switch to **Browse** and expand one folder, then a second one. | Record the prompts per folder. One `/bin/ls` prompt per folder is expected. | [ ] |
-| M7 | Expand a third folder, but wait more than sixty seconds before clicking **Run Command**. | Record whether the folder lists or shows as unreadable. Browse gives up on a listing after sixty seconds. | [ ] |
+| M7 | Expand a third folder, but wait more than sixty seconds before clicking **Run Command**. | Record whether the folder lists or shows as unreadable. Browse gives up on a listing after sixty seconds. This needs a build with the sixty-second fix; on 0.5.0 the limit is ten seconds. | [ ] |
 | M8 | Run the [Browse listing probe](README.md#browse-listing-probe-macos), and copy its report here or into the pull request that records this part. | The report ends with `RESULT: PASS` or `RESULT: FAIL`. Either answer is useful: it decides whether Browse can list folders without a shell. | [ ] |
 
 Record the Typora version and whether the helper was installed. A copy of the M4 and M32 counts is also useful on [Core issue 116 (macOS shell prompts)](https://github.com/typora-community-plugin/typora-community-plugin/issues/116).
@@ -221,7 +223,7 @@ Click **Run Command** for any `/bin/ls` prompt from Browse. **Cancel** on a Brow
 | M28 | On **Add Favorite**, use **Choose file…** and **Choose folder…**. | Record whether each dialog opens, and whether the file dialog offers only Markdown files. | [ ] |
 | M29 | On the Mac, switch Typora to its default **Github** theme. Look at the selected **Favorites**/**Recent** tab, the selected **Files**/**Folders** option, and the selected **Views** options. | Each one reads as selected, not faded. A saved star is filled. | [ ] |
 | M30 | Repeat the previous step with the **Night** theme. | The same. Selected states read as selected on Github and Night. | [ ] |
-| M31 | In a disposable test folder, create a folder named `Atlas #2` and two Markdown files named `Notes?.md` and `100% Plan.md`. On **Add Favorite**, click **Choose folder…** and pick `Atlas #2`, then click **Choose file…** and pick each file in turn, saving each pick. Then use **Choose folder…** in **Manage Browse roots** (the gear at the end of the **Views** row on **Browse**) to pick `Atlas #2` as a Browse root. | Record, for each pick, whether the saved path matches the name exactly, with nothing cut off at `#` or `?` and no `%` sequence decoded. Record whether any pick was treated as a cancel. | [ ] |
+| M31 | In a disposable test folder, create a folder named `Atlas #2` and two Markdown files named `Notes?.md` and `100% Plan.md`. On **Add Favorite**, click **Choose folder…** and pick `Atlas #2`, then click **Choose file…** and pick each file in turn, saving each pick. Then use **Choose folder…** in **Manage Browse roots** (the gear at the end of the **Views** row on **Browse**) to pick `Atlas #2` as a Browse root. | Record, for each pick, whether the saved path matches the name exactly, with nothing cut off at `#` or `?` and no `%` sequence decoded. Record whether any pick was treated as a cancel. This needs a build with the chosen-path fix; on 0.5.0 a cut-off at `#` or `?` is the old behavior. | [ ] |
 
 ### Install the helper and count again (was step 2.5, moved to the end)
 
