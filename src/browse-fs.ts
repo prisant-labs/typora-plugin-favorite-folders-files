@@ -113,7 +113,7 @@ export function macBrowseSource(run: MacCommandRunner, home?: () => string): Bro
 
 export interface MacCommandBridge { callHandler(name: string, ...args: unknown[]): unknown }
 /** Same call shape as Core's own macOS shell runner: `{ cwd, args }`, answered with `[success, out, error]`. */
-export function macCommandRunner(bridge: () => MacCommandBridge | undefined, folder: () => string | undefined, timeoutMilliseconds = 10000): MacCommandRunner {
+export function macCommandRunner(bridge: () => MacCommandBridge | undefined, folder: () => string | undefined, timeoutMilliseconds = 60000): MacCommandRunner {
   return command => new Promise<MacCommandResult>((resolve, reject) => {
     const native = bridge()
     if (!native) { reject(new Error('Typora\'s macOS bridge is unavailable.')); return }
