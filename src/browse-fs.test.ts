@@ -129,7 +129,7 @@ describe('Browse on macOS (shell listing)', () => {
     } finally { vi.useRealTimers() }
   })
 
-  it('waits 30 seconds for a listing by default, to leave time for Typora\'s Run Command prompt', async () => {
+  it('accepts a listing answered after 30 seconds under the default timeout, to leave time for Typora\'s Run Command prompt', async () => {
     vi.useFakeTimers()
     try {
       const callHandler = vi.fn((_name: string, _options: unknown, callback: (value: unknown[]) => void) => { setTimeout(() => callback([true, 'alpha/\n', '']), 30000) })
