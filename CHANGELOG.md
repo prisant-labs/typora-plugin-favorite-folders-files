@@ -3,6 +3,17 @@
 All notable changes to Favorites for Typora are recorded here. Versions follow
 [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- **Returning to Typora no longer starts a second Browse listing.** On macOS,
+  while Browse waits for a folder to load, switching back to the Typora window
+  or showing the panel again used to list that folder a second time and could
+  raise a second Run Command prompt. A folder that is still loading is now left
+  alone, and every other expanded folder is still read again. This has not been
+  tried in Typora on macOS yet.
+
 ## 0.5.1 (2026-12-13)
 
 ### Fixed

@@ -120,7 +120,11 @@ export class BrowseController {
     for (const { key, path } of missing) this.list(key, path)
   }
 
-  /** Reads the expanded folders on screen again, for files added or removed outside Typora. */
+  /**
+   * Reads the expanded folders on screen again, for files added or removed outside Typora. A folder
+   * whose listing is still pending is left alone, forced or not: on macOS a second listing would
+   * raise a second Run Command prompt, and the pending one brings the folder up to date.
+   */
   refresh(force = false) {
     if (!this.source || this.disposed || !this.ready || !this.visible) return
     const now = Date.now()
@@ -128,7 +132,8 @@ export class BrowseController {
     this.refreshedAt = now
     const expanded = new Set(this.record.expanded), listed = new Set<string>()
     for (const row of browseRows(browseTops(this.record, this.home, this.platform), Object.fromEntries(this.folders), expanded, this.platform).rows) {
-      if (row.expanded && this.folders.has(row.key) && !listed.has(row.key)) { listed.add(row.key); this.list(row.key, row.path) }
+      const known = this.folders.get(row.key)
+      if (row.expanded && known && known.status !== 'loading' && !listed.has(row.key)) { listed.add(row.key); this.list(row.key, row.path) }
     }
     this.ensure()
   }
