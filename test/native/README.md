@@ -99,7 +99,7 @@ Keep real paths, screenshots and native history in local-only receipts.
   conflict on the same group order, delete a destination while another draft
   is open, and remove an item while another editor arranges it. Independent
   changes survive; incompatible changes report a conflict and retain the draft.
-  The Windows pass in [OPEN-CHECKS.md](OPEN-CHECKS.md) carries this as W64 to W68.
+  The Windows pass in [OPEN-CHECKS.md](OPEN-CHECKS.md) carries this as W74 to W78.
 - Verify the actual IndexedDB origin/profile sharing across windows and vaults.
   Synthetic transaction tests do not establish global sharing in Typora.
 - Review light/dark at 280px and 340px, larger text, long group names and duplicate

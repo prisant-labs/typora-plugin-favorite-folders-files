@@ -139,40 +139,42 @@ These are steps 23 to 27 of [README.md, "Browse"](README.md#browse), plus the id
 | W62 | Right-click the ribbon. | The Favorites entry shows a small star beside its name, like Files and Outline. | [ ] |
 | W63 | Compare **Recent → Files** with Typora's **File → Open Recent**. | The Markdown files match, in the same order. | [ ] |
 
-### Two windows sharing Favorites (from the README checklist)
-
-Every Typora window of one profile shares the same Favorites record. A save in one window shows in the other within a few seconds. A save that collides with a change made in the other window is refused with a message, and the editor keeps its draft. These steps carry the two-window bullet from [README.md](README.md), which has never had a recorded result.
-
-| # | Do this | Expect | Result |
-|---|---|---|---|
-| W64 | Open a second Typora window with **File → New Window**, and open any folder in it. Open the Favorites panel in both windows. | Both windows show the same groups and Favorites. | [ ] |
-| W65 | In the first window, add a Favorite to a group and **Save**. In the second window, open **Manage groups** with the grid button, create a group named `Window B group`, and **Save**. | Both saves succeed. Within a few seconds, each window shows the new Favorite and the new group. | [ ] |
-| W66 | Set **Groups** to **Custom**. Open **Manage groups** in both windows. In the first window, move a group up one place and **Save**. In the second window, move a different group and **Save**. | The second save is refused with a message that the group order changed after the editor opened. The editor stays open with its move still in place. Cancel it. | [ ] |
-| W67 | In the second window, open **Add Favorite**, choose a file, and pick `Window B group` under **Save in group**, but do not save. In the first window, open **Manage groups**, delete `Window B group`, confirm with **Delete group**, and **Save**. Then click **Save** in the second window. | The second save is refused with a message that the destination group was deleted. The draft still holds the chosen file. Cancel it. | [ ] |
-| W68 | Set **Items** to **Custom**. In the second window, open a group's **⋯** menu, choose **Arrange Favorites**, and move a Favorite, but do not save. In the first window, open that Favorite's **⋯** menu and choose **Remove from Favorites**. Then click **Save** in the second window. | The second save is refused with a message, and the editor keeps the arranged order. The removed Favorite does not come back. Cancel it, and close the second window. | [ ] |
-
 ### The update pill (was Part G, 0.1.4)
 
-Run this section last. It uses a **global** install and a folder without its own `.typora` settings. The vault copy from the install steps overrides a global install of the same ID, so the two steps below keep the vault out of this section.
+Run this section after every earlier section. Only the two-window steps come after it, because they need its global install. It uses a **global** install and a folder without its own `.typora` settings. The vault copy from the install steps overrides a global install of the same ID, so the two steps below keep the vault out of this section.
 
 The first run of this section is a **real update**. It installs the previous Marketplace release, meaning the release before the newest one, as a global install. It then updates to the newest release through the pill, the way a user would. A real update can only test the newest published release, so it is done once per release; repeats and unreleased builds use the faked manifest. As of 2026-12-14 the Marketplace lists 0.5.1 as the newest release, so the previous release is the one before 0.5.1.
 
-For a **repeat run**, keep the faked-manifest method from [README.md, "Update pill"](README.md#update-pill). Build `dist/`, copy it into the global `plugins` folder as `prisant-labs.favorite-folders-files`, a real folder, and set `version` in the copied `manifest.json` to an older version. Use that instead of the download in W69, then continue from W70. W70 then reads the faked version. Steps W77 and W78 are repeats by nature, so they use the faked-manifest method even on the first run.
+For a **repeat run**, keep the faked-manifest method from [README.md, "Update pill"](README.md#update-pill). Build `dist/`, copy it into the global `plugins` folder as `prisant-labs.favorite-folders-files`, a real folder, and set `version` in the copied `manifest.json` to an older version. Use that instead of the download in W64, then continue from W65. W65 then reads the faked version. Steps W72 and W73 are repeats by nature, so they use the faked-manifest method even on the first run.
 
 Core's update deletes the plugin folder before it downloads, and a failed download leaves Favorites uninstalled, so keep the newest release's `plugin.zip` at hand.
 
 | # | Do this | Expect | Result |
 |---|---|---|---|
-| W69 | Close every window on `test/vault`, or remove `test/vault/.typora/plugins/prisant-labs.favorite-folders-files/`. Open the [releases page](https://github.com/prisant-labs/typora-plugin-favorite-folders-files/releases) and download `plugin.zip` from the release before the newest one. Extract it into a folder named `prisant-labs.favorite-folders-files` inside the `plugins` folder of your Community Plugin installation. Keep the newest release's `plugin.zip` at hand. | The global `plugins` folder holds the previous release of Favorites, and no open window runs on the vault copy. | [ ] |
-| W70 | Restart Typora on a folder that has no `.typora` folder of its own. Under **Installed Plugins**, enable **Favorites** for Global Settings. Open the Favorites settings page. | Favorites is enabled and reads **Installed** with the previous release's version. On a repeat run it reads the faked version. | [ ] |
-| W71 | With that global install, open a folder outside `test/vault`, and open the Favorites panel. | Within a few seconds, a pill naming the newest release appears in the header. The settings page shows that version beside **Installed**. | [ ] |
-| W72 | Narrow the sidebar. | The pill shows only an arrow and the version. | [ ] |
-| W73 | Click the pill. Read the text, and follow the release link. Click **Cancel**. | The link opens the release page. **Cancel** changes nothing. | [ ] |
-| W74 | Tab to the pill, press Enter, then press Escape. | The dialog closes, focus returns to the pill, and nothing changes. | [ ] |
-| W75 | With a second Typora window open, click the pill, then **Update**. | Core reports success. This panel reloads without a pill, and the saved Favorites are intact. The settings page now reads **Installed** with the newest release's version. | [ ] |
-| W76 | In the second window, add or move a Favorite before restarting it. | It keeps working on the old version until it restarts. | [ ] |
-| W77 | Optional: repeat from an older install with the faked-manifest method, but start the update from the **settings page** pill. | Record what Core's settings window shows after Core unloads the Favorites tab. | [ ] |
-| W78 | Optional: with the faked-manifest method, turn off **Check for updates automatically**, reinstall the older version, and open the panel. | No pill appears until you open Core's **Installed Plugins** or **Plugin Marketplace** tab and return. | [ ] |
+| W64 | Close every window on `test/vault`, or remove `test/vault/.typora/plugins/prisant-labs.favorite-folders-files/`. Open the [releases page](https://github.com/prisant-labs/typora-plugin-favorite-folders-files/releases) and download `plugin.zip` from the release before the newest one. Extract it into a folder named `prisant-labs.favorite-folders-files` inside the `plugins` folder of your Community Plugin installation. Keep the newest release's `plugin.zip` at hand. | The global `plugins` folder holds the previous release of Favorites, and no open window runs on the vault copy. | [ ] |
+| W65 | Restart Typora on a folder that has no `.typora` folder of its own. Under **Installed Plugins**, enable **Favorites** for Global Settings. Open the Favorites settings page. | Favorites is enabled and reads **Installed** with the previous release's version. On a repeat run it reads the faked version. | [ ] |
+| W66 | With that global install, open a folder outside `test/vault`, and open the Favorites panel. | Within a few seconds, a pill naming the newest release appears in the header. The settings page shows that version beside **Installed**. | [ ] |
+| W67 | Narrow the sidebar. | The pill shows only an arrow and the version. | [ ] |
+| W68 | Click the pill. Read the text, and follow the release link. Click **Cancel**. | The link opens the release page. **Cancel** changes nothing. | [ ] |
+| W69 | Tab to the pill, press Enter, then press Escape. | The dialog closes, focus returns to the pill, and nothing changes. | [ ] |
+| W70 | With a second Typora window open, click the pill, then **Update**. | Core reports success. This panel reloads without a pill, and the saved Favorites are intact. The settings page now reads **Installed** with the newest release's version. | [ ] |
+| W71 | In the second window, add or move a Favorite before restarting it. | It keeps working on the old version until it restarts. | [ ] |
+| W72 | Optional: repeat from an older install with the faked-manifest method, but start the update from the **settings page** pill. | Record what Core's settings window shows after Core unloads the Favorites tab. | [ ] |
+| W73 | Optional: with the faked-manifest method, turn off **Check for updates automatically**, reinstall the older version, and open the panel. | No pill appears until you open Core's **Installed Plugins** or **Plugin Marketplace** tab and return. | [ ] |
+
+### Two windows sharing Favorites (from the README checklist)
+
+Every Typora window of one profile shares the same Favorites record. A save in one window shows in the other within a few seconds. A save that collides with a change made in the other window is refused with a message, and the editor keeps its draft. These steps carry the two-window bullet from [README.md](README.md), which has never had a recorded result.
+
+These steps come last because they need the global install from the update pill section. A window on `test/vault` loads the vault copy instead, so keep both windows on folders outside `test/vault`. If you ran W73, update to the newest release again first.
+
+| # | Do this | Expect | Result |
+|---|---|---|---|
+| W74 | Open a folder outside `test/vault`. Open a second Typora window with **File → New Window**, and open another folder outside `test/vault` in it. Open the Favorites panel in both windows. | Both windows show the same groups and Favorites. | [ ] |
+| W75 | In the first window, add a Favorite to a group and **Save**. In the second window, open **Manage groups** with the grid button, create a group named `Window B group`, and **Save**. | Both saves succeed. Within a few seconds, each window shows the new Favorite and the new group. | [ ] |
+| W76 | Set **Groups** to **Custom**, and wait about three seconds so the other window picks it up. Open **Manage groups** in both windows. In the first window, move a group up one place and **Save**. In the second window, move a different group and **Save**. | The second save is refused with a message that the group order changed after the editor opened. The editor stays open with its move still in place. Cancel it. | [ ] |
+| W77 | In the second window, open **Add Favorite**, choose a file that is not a Favorite yet, and pick `Window B group` under **Save in group**, but do not save. In the first window, open **Manage groups**, delete `Window B group`, confirm with **Delete group**, and **Save**. Then click **Save** in the second window. | The second save is refused with a message that the destination group was deleted. The draft still holds the chosen file. Cancel it. | [ ] |
+| W78 | Set **Items** to **Custom**, and wait about three seconds. In the second window, open the **⋯** menu of a group that holds at least two Favorites, choose **Arrange Favorites**, and move a Favorite, but do not save. In the first window, open the **⋯** menu of a Favorite in that same group and choose **Remove from Favorites**. Then click **Save** in the second window. | The second save is refused with a message, and the editor keeps the arranged order. The removed Favorite does not come back. Cancel it, and close the second window. | [ ] |
 
 ## Mac pass
 
@@ -284,13 +286,13 @@ These steps carry README Browse steps 1 to 8 and 15, which have never run on mac
 | # | Do this | Expect | Result |
 |---|---|---|---|
 | M48 | In **Browse**, collapse every expanded row. Restart Typora, open the Favorites panel, and click **Browse**. | **Home**, **Volumes** and the roots show, all collapsed. No `/bin/ls` prompt appears until you expand a row. | [ ] |
-| M49 | Open a folder in Typora that is not a Browse root. On **Manage Browse roots**, click **Add current folder: …** and **Save**. | The open folder appears in the tree as the last root. | [ ] |
-| M50 | In Terminal, run `mkdir -p ~/Documents/"Synthetic Notes"/Drafts ~/Documents/"Synthetic Notes"/.hidden`, then `touch ~/Documents/"Synthetic Notes"/Drafts/Draft.md ~/Documents/"Synthetic Notes"/notes.txt`. Make `Synthetic Notes` a root if it is not one yet, then expand it, and then expand **Drafts**. | `Synthetic Notes` lists **Drafts** before `Plan.md`. Neither `.hidden` nor `notes.txt` appears. **Drafts** lists `Draft.md`. | [ ] |
+| M49 | Open a folder in Typora that is not a Browse root. On **Manage Browse roots**, click **Add current folder: …** and **Save**. | The open folder appears after your other roots. Home and Volumes may still follow it. | [ ] |
+| M50 | In Terminal, run `mkdir -p ~/Documents/"Synthetic Notes"/Drafts ~/Documents/"Synthetic Notes"/.hidden`, then `touch ~/Documents/"Synthetic Notes"/Drafts/Draft.md ~/Documents/"Synthetic Notes"/notes.txt`. Make `Synthetic Notes` a root if it is not one yet. Expand it, or collapse it and expand it again if it was already expanded, and then expand **Drafts**. | `Synthetic Notes` lists **Drafts** before `Plan.md`. Neither `.hidden` nor `notes.txt` appears. **Drafts** lists `Draft.md`. | [ ] |
 | M51 | Make sure Typora has a folder other than `Synthetic Notes` open. Click `Plan.md` in Browse. | The file opens. Record whether Typora's own file tree moves to `Synthetic Notes`. Browse stays as it was, with the same rows expanded. | [ ] |
-| M52 | Open the **⋯** menu of `Synthetic Notes` in Browse and choose **Open in Typora**. | Typora's own file tree switches to `Synthetic Notes`. | [ ] |
-| M53 | Keep `Synthetic Notes` expanded. In Terminal, run `touch ~/Documents/"Synthetic Notes"/Added.md`, then switch back to Typora. | `Added.md` appears in Browse within a few seconds. Record how many prompts appear: one per expanded folder is expected. | [ ] |
-| M54 | Restart Typora and open **Browse**. | The roots, and which folders were expanded, are kept. Record how many prompts appear: one per expanded folder is expected. | [ ] |
-| M55 | In Terminal, run `mkdir ~/Documents/"Synthetic Notes"/Many && cd ~/Documents/"Synthetic Notes"/Many && for i in $(seq 1 500); do touch "note-$i.md"; done`. In Browse, expand **Many** and click **Run Command**. | Record how many seconds pass between the click and the full list. Scroll to the end: all 500 notes are there. | [ ] |
+| M52 | Open the **⋯** (More) menu of `Synthetic Notes` in Browse and choose **Open in Typora**. | Typora's own file tree switches to `Synthetic Notes`. | [ ] |
+| M53 | Keep `Synthetic Notes` expanded, and stay in Typora for at least five seconds. In Terminal, run `touch ~/Documents/"Synthetic Notes"/Added.md`, then switch back to Typora. | `Added.md` appears in Browse within a few seconds. Browse reads folders again at most once every five seconds, so if it does not appear, switch away and back after five seconds, and record that you had to. Record how many prompts appeared and how many folders were expanded. | [ ] |
+| M54 | Restart Typora, open **Browse**, and keep it showing. | The roots, and which folders were expanded, are kept. Record how many prompts appeared and how many folders were expanded. | [ ] |
+| M55 | In Terminal, run `mkdir ~/Documents/"Synthetic Notes"/Many && cd ~/Documents/"Synthetic Notes"/Many && for i in $(seq 1 500); do touch "note-$i.md"; done`. Switch back to Typora and click **Run Command** for each prompt. If **Many** does not appear under `Synthetic Notes`, collapse `Synthetic Notes` and expand it again. Then expand **Many** and click **Run Command**. | Record how many seconds pass between the click and the full list. Scroll to the end: all 500 notes are there. | [ ] |
 | M56 | Optional, with the 0.1.4 `plugin.zip` installed in one folder's own `.typora` plugins folder: open that folder in a second window, so that window runs 0.1.4. Then click **Browse** in a newer window. | The 0.1.4 window keeps showing and editing its Favorites without an error. | [ ] |
 
 ### Install the helper and count again (was step 2.5, moved to the end)
@@ -376,14 +378,14 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | F4 | Click a row in that list, scroll to the bottom again, and ... | W61 | Carried over unchanged apart from step numbers. |
 | F5 | Right-click the ribbon | W62 | Carried over unchanged apart from step numbers. |
 | F6 | Compare Recent → Files with Typora's File → Open Recent | W63 | Carried over unchanged apart from step numbers. |
-| G1 | With a global 0.4.0 install, open a folder outside test/va... | W71 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. The two setup steps before it set up the previous-release install. |
-| G2 | Narrow the sidebar | W72 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
-| G3 | Click the pill | W73 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
-| G4 | Tab to the pill, press Enter, then press Escape | W74 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
-| G5 | With a second Typora window open, click the pill, then Upd... | W75 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. W75 now also checks the version after the update. |
-| G6 | In the second window, add or move a Favorite before restar... | W76 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
-| G7 | Optional: repeat from a 0.4.0 install, but start the updat... | W77 | Optional. Always uses the faked-manifest method, because the real update is used up by W75. |
-| G8 | Optional: turn off Check for updates automatically, reinst... | W78 | Optional. Always uses the faked-manifest method, because the real update is used up by W75. |
+| G1 | With a global 0.4.0 install, open a folder outside test/va... | W66 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. The two setup steps before it set up the previous-release install. |
+| G2 | Narrow the sidebar | W67 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
+| G3 | Click the pill | W68 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
+| G4 | Tab to the pill, press Enter, then press Escape | W69 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
+| G5 | With a second Typora window open, click the pill, then Upd... | W70 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. W70 now also checks the version after the update. |
+| G6 | In the second window, add or move a Favorite before restar... | W71 | Covered by the real update on the first run, and by the faked-manifest method on repeat runs. |
+| G7 | Optional: repeat from a 0.4.0 install, but start the updat... | W72 | Optional. Always uses the faked-manifest method, because the real update is used up by W70. |
+| G8 | Optional: turn off Check for updates automatically, reinst... | W73 | Optional. Always uses the faked-manifest method, because the real update is used up by W70. |
 | H1 | Repeat B1 to B3 | M11, M12, M13 | Expanded in full into the three steps that carry B1 to B3, on the Mac. |
 | H2 | Repeat C1, C4, C5 and C8 | M15, M16, M17, M18 | Expanded in full into the steps that carry C1, C4, C5 and C8, with Cmd+click in place of Ctrl+click, after a new setup step. |
 | H3 | Check the panel at narrow and wide sidebar widths | M19 | Carried over unchanged apart from step numbers. |
@@ -401,13 +403,13 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | H15 | Repeat F1 and F2 on the Mac | M31, M32 | Expanded in full into the two steps that carry F1 and F2, on the Mac. |
 | none (new) | Setup for dragging between groups, Windows | W23 | New setup step: Part C needs three groups, one collapsed, plus Ungrouped. |
 | none (new) | Setup for dragging between groups, Mac | M14 | New setup step, as above. |
-| none (new) | Update pill setup, Windows | W69, W70 | New setup steps: a global install of the previous release, outside the vault. |
+| none (new) | Update pill setup, Windows | W64, W65 | New setup steps: a global install of the previous release, outside the vault. |
 | none (new) | Mac setup | M1, M2, M3 | New setup steps: Core and Typora versions, helper removed, Favorites 0.5.1 installed. |
 | none (new) | Browse lists a folder after a thirty-second wait, Mac | M8 | New step. It confirms the sixty-second wait, which 0.5.0 did not have. |
 | none (new) | Names with #, ? and % on the Mac choosers | M33 | New step. |
 | none (new) | Browse refresh after switching apps while a prompt waits, Mac | M9 | New step. It checks the Browse refresh fix: one prompt per folder, and the folder lists. It needs a build that has the fix. |
 | none (new) | Setup for the Mac typed-path steps | M34 | New setup step: a disposable `Synthetic Notes` folder with a `Plan.md`. |
-| none (new) | Two windows sharing Favorites, Windows | W64 to W68 | From the two-window bullet in README.md, which had no recorded result. |
+| none (new) | Two windows sharing Favorites, Windows | W74 to W78 | From the two-window bullet in README.md, which had no recorded result. |
 | none (new) | Browse basics on the Mac | M48 to M56 | From README Browse steps 1 to 8 and 15, which have never run on macOS. Steps 12 to 14 were already M27 to M29. |
 
 ## Holding section: proposed retirements (JP to decide)
@@ -418,6 +420,6 @@ A step that this page no longer carries would be kept here word for word, so tha
 
 **Decided on 2026-12-14.** The update pill checks first run a real update, from the previous release to the newest, and keep the faked-manifest method for repeat runs. The Mac pass gained the typed-path steps (M34 to M37) and the Browse roots and settings steps (M38 to M47), without the new-group error-message steps. A step with an F or S result stays in place, gets a GitHub issue, and links that issue from its Result.
 
-**Decided on 2026-12-15.** The passes take in only the README checks for shipped behaviour that has never run in Typora: the two-window sharing checks (W64 to W68) and the macOS Browse basics (M48 to M56). The rest of [README.md](README.md) stays as the regression checklist for a release.
+**Decided on 2026-12-15.** The passes take in only the README checks for shipped behaviour that has never run in Typora: the two-window sharing checks (W74 to W78) and the macOS Browse basics (M48 to M56). The rest of [README.md](README.md) stays as the regression checklist for a release.
 
 No question is open.
