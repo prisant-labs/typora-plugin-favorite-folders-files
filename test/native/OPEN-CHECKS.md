@@ -121,7 +121,7 @@ These are steps 23 to 27 of [README.md, "Browse"](README.md#browse), plus the id
 | W49 | In Typora's settings, under **Favorites → Browse**: move a root, remove one, add one with **Choose folder…** and one by its path, and hide **Home** with its eye button. | Each change shows in the panel at once. | [ ] |
 | W50 | Restart Typora. | The changes from W49 are kept. | [ ] |
 | W51 | In the settings, type `Notes` and click **Add folder**. | The message appears in the **Add a root** row, below the path field. The typed text stays. | [ ] |
-| W52 | On **Manage Browse roots**, drag **Home** above your first root. Move **Drives** up one place with its arrow, then hide it with its eye button. | Drives stays in the list, dimmed and marked **Hidden**. | [ ] |
+| W52 | On **Manage Browse roots**, show **Home** again with its eye button, since W49 hid it, and drag it above your first root. Move **Drives** up one place with its arrow, then hide it with its eye button. | Drives stays in the list, dimmed and marked **Hidden**. | [ ] |
 | W53 | **Save**. | The tree shows Home first, and no Drives. | [ ] |
 | W54 | Show Drives again, and **Save**. | Drives comes back in the same place. | [ ] |
 | W55 | Restart Typora once, after W54. Before you look, set **Views** back to **Outline** and **Items** to **Custom**. | Dragging: The moves and the Custom order from W34 and W35 are kept. Root order: The order is kept. | [ ] |
@@ -259,7 +259,7 @@ These steps repeat W47 to W56 on macOS. The **Browse** tab shows **Home** and **
 | M40 | In Typora's settings, under **Favorites → Browse**: move a root, remove one, add one with **Choose folder…** and one by its full path, and hide **Home** with its eye button. | Each change shows in the panel at once. | [ ] |
 | M41 | Restart Typora. | The changes from M40 are kept. | [ ] |
 | M42 | In the settings, type `Notes` and click **Add folder**. | The message appears in the **Add a root** row, below the path field. The typed text stays. | [ ] |
-| M43 | On **Manage Browse roots**, drag **Home** above your first root. Move **Volumes** up one place with its arrow, then hide it with its eye button. | Volumes stays in the list, dimmed and marked **Hidden**. | [ ] |
+| M43 | On **Manage Browse roots**, show **Home** again with its eye button, since M40 hid it, and drag it above your first root. Move **Volumes** up one place with its arrow, then hide it with its eye button. | Volumes stays in the list, dimmed and marked **Hidden**. | [ ] |
 | M44 | **Save**. | The tree shows Home first, and no Volumes. | [ ] |
 | M45 | Show Volumes again, and **Save**. | Volumes comes back in the same place. | [ ] |
 | M46 | Restart Typora once, after M45. | The root order is kept. | [ ] |
