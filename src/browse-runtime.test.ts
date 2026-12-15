@@ -91,7 +91,8 @@ describe('Browse controller', () => {
     const resolvers: Array<(entries: BrowseEntry[]) => void> = []
     files.list.mockImplementation(() => new Promise(resolve => resolvers.push(resolve)))
     const { controller } = await started(store, files)
-    controller.refresh(true); await flush()
+    // Collapsing and expanding again reads the folder again while the first listing is still pending.
+    await controller.toggle('folder:c:/synthetic', 'C:/Synthetic'); await controller.toggle('folder:c:/synthetic', 'C:/Synthetic'); await flush()
     expect(resolvers).toHaveLength(2)
     resolvers[1]([file('C:/Synthetic/New.md')]); await flush()
     resolvers[0]([file('C:/Synthetic/Old.md')]); await flush()
@@ -99,6 +100,52 @@ describe('Browse controller', () => {
     controller.refresh(true); await flush()
     controller.dispose(); resolvers[2]([]); await flush()
     expect(controller.snapshot.folders['folder:c:/synthetic'].entries).toEqual([file('C:/Synthetic/New.md')])
+  })
+
+  it('leaves a folder alone on refresh while its listing is pending, forced or not', async () => {
+    const store = memoryStore({ roots: ['C:/Synthetic'], expanded: ['folder:c:/synthetic'] })
+    const files = source({})
+    const resolvers: Array<(entries: BrowseEntry[]) => void> = []
+    files.list.mockImplementation(() => new Promise(resolve => resolvers.push(resolve)))
+    const { controller } = await started(store, files, { refreshMinIntervalMilliseconds: 0 })
+    expect(files.list).toHaveBeenCalledOnce()
+    expect(controller.snapshot.folders['folder:c:/synthetic'].status).toBe('loading')
+    // On macOS a second listing would raise a second Run Command prompt.
+    controller.refresh(); controller.refresh(true); await flush()
+    expect(files.list).toHaveBeenCalledOnce()
+    resolvers[0]([file('C:/Synthetic/Brief.md')]); await flush()
+    expect(controller.snapshot.folders['folder:c:/synthetic']).toEqual({ status: 'ready', entries: [file('C:/Synthetic/Brief.md')] })
+    controller.dispose()
+  })
+
+  it('lists a folder again on refresh once its listing is ready or has failed', async () => {
+    const store = memoryStore({ roots: ['C:/Synthetic', 'C:/Broken'], expanded: ['folder:c:/synthetic', 'folder:c:/broken'] })
+    const files = source({ 'C:/Synthetic': [file('C:/Synthetic/Brief.md')], 'C:/Broken': new BrowseListError('denied') })
+    const { controller } = await started(store, files)
+    expect(files.list).toHaveBeenCalledTimes(2)
+    expect(controller.snapshot.folders['folder:c:/broken'].status).toBe('error')
+    controller.refresh(true); await flush()
+    expect(files.list).toHaveBeenCalledTimes(4)
+    controller.dispose()
+  })
+
+  it('refreshes the other expanded folders in the same call as one whose listing is pending', async () => {
+    const store = memoryStore({ roots: ['C:/Synthetic', 'C:/Slow'], expanded: ['folder:c:/synthetic', 'folder:c:/slow'] })
+    const files = source({ 'C:/Synthetic': [file('C:/Synthetic/Brief.md')] })
+    const slow: Array<(entries: BrowseEntry[]) => void> = []
+    files.list.mockImplementation(async (path: string) => {
+      if (path === 'C:/Slow') return new Promise<BrowseEntry[]>(resolve => slow.push(resolve))
+      return [file('C:/Synthetic/Brief.md')]
+    })
+    const { controller } = await started(store, files)
+    expect(files.list.mock.calls.map(([path]) => path)).toEqual(['C:/Synthetic', 'C:/Slow'])
+    controller.refresh(true); await flush()
+    expect(files.list.mock.calls.map(([path]) => path)).toEqual(['C:/Synthetic', 'C:/Slow', 'C:/Synthetic'])
+    // Once the slow listing settles, a refresh reads it again like any other folder.
+    slow[0]([]); await flush()
+    controller.refresh(true); await flush()
+    expect(files.list.mock.calls.map(([path]) => path)).toEqual(['C:/Synthetic', 'C:/Slow', 'C:/Synthetic', 'C:/Synthetic', 'C:/Slow'])
+    controller.dispose()
   })
 
   it('refreshes at most once per interval unless forced', async () => {
