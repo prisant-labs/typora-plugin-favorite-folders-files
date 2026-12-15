@@ -3,7 +3,7 @@
 All notable changes to Favorites for Typora are recorded here. Versions follow
 [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.5.2 (2026-12-15)
 
 ### Fixed
 

@@ -27,15 +27,15 @@ Run these steps in order on Windows. The Core settings checks need Core 2.10.96 
 | Core tabs on or off | |
 | Favorites install | |
 
-### Install Favorites 0.5.1 in the test vault (was Part A)
+### Install Favorites 0.5.2 in the test vault (was Part A)
 
 The test vault is `test/vault` in this repository. Its `.typora` folder is ignored by Git, so a fresh clone has no plugin installed there.
 
 | # | Do this | Expect | Result |
 |---|---|---|---|
-| W1 | Download `plugin.zip` from the [0.5.1 release](https://github.com/prisant-labs/typora-plugin-favorite-folders-files/releases/tag/0.5.1). Extract it into `test/vault/.typora/plugins/prisant-labs.favorite-folders-files/`. Remove `test/vault/.typora/plugins/dist/` if it exists. | The folder holds `main.js`, `manifest.json`, `style.css` and the two license files. | [ ] |
+| W1 | Download `plugin.zip` from the [0.5.2 release](https://github.com/prisant-labs/typora-plugin-favorite-folders-files/releases/tag/0.5.2). Extract it into `test/vault/.typora/plugins/prisant-labs.favorite-folders-files/`. Remove `test/vault/.typora/plugins/dist/` if it exists. | The folder holds `main.js`, `manifest.json`, `style.css` and the two license files. | [ ] |
 | W2 | Make sure `test/vault/.typora/plugins.json` contains `{"prisant-labs.favorite-folders-files": true}`. | | [ ] |
-| W3 | Open `test/vault/doc.md` in Typora. Open Community Plugin's **Vault Settings**. | Favorites is enabled and reads **Installed 0.5.1**. Another version means a global install is loading instead. | [ ] |
+| W3 | Open `test/vault/doc.md` in Typora. Open Community Plugin's **Vault Settings**. | Favorites is enabled and reads **Installed 0.5.2**. Another version means a global install is loading instead. | [ ] |
 
 [CONTRIBUTING.md, "Try a build in Typora"](../../CONTRIBUTING.md#try-a-build-in-typora) explains why only one copy may sit in the vault.
 
@@ -143,7 +143,7 @@ These are steps 23 to 27 of [README.md, "Browse"](README.md#browse), plus the id
 
 Run this section after every earlier section. Only the two-window steps come after it, because they need its global install. It uses a **global** install and a folder without its own `.typora` settings. The vault copy from the install steps overrides a global install of the same ID, so the two steps below keep the vault out of this section.
 
-The first run of this section is a **real update**. It installs the previous Marketplace release, meaning the release before the newest one, as a global install. It then updates to the newest release through the pill, the way a user would. A real update can only test the newest published release, so it is done once per release; repeats and unreleased builds use the faked manifest. As of 2026-12-14 the Marketplace lists 0.5.1 as the newest release, so the previous release is the one before 0.5.1.
+The first run of this section is a **real update**. It installs the previous Marketplace release, meaning the release before the newest one, as a global install. It then updates to the newest release through the pill, the way a user would. A real update can only test the newest published release, so it is done once per release; repeats and unreleased builds use the faked manifest. As of 2026-12-15 the newest release is 0.5.2, so the previous release is 0.5.1.
 
 For a **repeat run**, keep the faked-manifest method from [README.md, "Update pill"](README.md#update-pill). Build `dist/`, copy it into the global `plugins` folder as `prisant-labs.favorite-folders-files`, a real folder, and set `version` in the copied `manifest.json` to an older version. Use that instead of the download in W64, then continue from W65. W65 then reads the faked version. Steps W72 and W73 are repeats by nature, so they use the faked-manifest method even on the first run.
 
@@ -180,9 +180,9 @@ These steps come last because they need the global install from the update pill 
 
 Run these steps in order on a Mac. The prompt count needs Typora 1.14.16 or later, Core 2.10.97 or later, and `typora-helper` uninstalled.
 
-Three steps need a build that contains two fixes. In the first fix, Browse waits sixty seconds for a macOS folder listing instead of ten. In the second, **Choose folder…** and **Choose file…** keep names with `#`, `?` and `%`. M7 (the sixty-second wait) and M8 (the thirty-second wait) need the first fix. M33 (names with `#`, `?` and `%`) needs the second. Both fixes first shipped in 0.5.1, which M2 installs. The 0.5.0 code gives up on a listing after ten seconds. It may also cut a name at `#` or `?`, or treat a name with `%` as a cancel. Record the build you used under **Favorites install**.
+Three steps need a build that contains two fixes. In the first fix, Browse waits sixty seconds for a macOS folder listing instead of ten. In the second, **Choose folder…** and **Choose file…** keep names with `#`, `?` and `%`. M7 (the sixty-second wait) and M8 (the thirty-second wait) need the first fix. M33 (names with `#`, `?` and `%`) needs the second. Both fixes first shipped in 0.5.1, and the 0.5.2 install from M2 carries them. The 0.5.0 code gives up on a listing after ten seconds. It may also cut a name at `#` or `?`, or treat a name with `%` as a cancel. Record the build you used under **Favorites install**.
 
-M9 (switching apps while a prompt waits) needs a third fix, to the Browse refresh. It landed after 0.5.1, so the 0.5.1 install from M2 does not carry it. Run M9 on a build that has the fix and record that build. If the build lacks the fix, write **S** for M9 and say so.
+M9 (switching apps while a prompt waits) needs a third fix, to the Browse refresh. It first shipped in 0.5.2, which M2 installs. On 0.5.1, switching back to Typora while a listing waits can list that folder a second time. If you run M9 on another build, record it, and write **S** for M9 if that build lacks the fix.
 
 | Field | macOS |
 |---|---|
@@ -193,15 +193,15 @@ M9 (switching apps while a prompt waits) needs a third fix, to the Browse refres
 | Core tabs on or off | |
 | Favorites install | |
 
-### Prepare the Mac and install Favorites 0.5.1 (setup for the prompt count)
+### Prepare the Mac and install Favorites 0.5.2 (setup for the prompt count)
 
 The prompt count needs Typora 1.14.16 or later and Core 2.10.97 or later. On a Mac without the helper, Core 2.10.96 loads no plugins from the global plugins folder ([Core issue 121](https://github.com/typora-community-plugin/typora-community-plugin/issues/121)). Do not install the helper until the last step of this pass.
 
 | # | Do this | Expect | Result |
 |---|---|---|---|
 | M1 | Update Core to 2.10.97 or newer, and make sure Typora is 1.14.16 or later. If `typora-helper` is installed, run `brew services stop typora-helper` and then `brew uninstall typora-helper`. Stopping the service alone is not enough, because Core still finds the helper and starts it on demand. | Typora and Core meet those versions, and Homebrew no longer lists `typora-helper`. | [ ] |
-| M2 | Download `plugin.zip` from the [0.5.1 release](https://github.com/prisant-labs/typora-plugin-favorite-folders-files/releases/tag/0.5.1). Extract it into a folder named `prisant-labs.favorite-folders-files` inside the `plugins` folder of your Community Plugin installation, the folder that holds your other community plugins. | The folder holds `main.js`, `manifest.json`, `style.css` and the two license files. | [ ] |
-| M3 | Restart Typora on a folder that has no `.typora` folder of its own. Under **Installed Plugins**, tick **Favorites** for Global Settings. | Favorites is enabled and reads **Installed 0.5.1**. A drive icon marks a manual install. | [ ] |
+| M2 | Download `plugin.zip` from the [0.5.2 release](https://github.com/prisant-labs/typora-plugin-favorite-folders-files/releases/tag/0.5.2). Extract it into a folder named `prisant-labs.favorite-folders-files` inside the `plugins` folder of your Community Plugin installation, the folder that holds your other community plugins. | The folder holds `main.js`, `manifest.json`, `style.css` and the two license files. | [ ] |
+| M3 | Restart Typora on a folder that has no `.typora` folder of its own. Under **Installed Plugins**, tick **Favorites** for Global Settings. | Favorites is enabled and reads **Installed 0.5.2**. A drive icon marks a manual install. | [ ] |
 
 ### macOS prompt count (was Part 2)
 
@@ -404,10 +404,10 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | none (new) | Setup for dragging between groups, Windows | W23 | New setup step: Part C needs three groups, one collapsed, plus Ungrouped. |
 | none (new) | Setup for dragging between groups, Mac | M14 | New setup step, as above. |
 | none (new) | Update pill setup, Windows | W64, W65 | New setup steps: a global install of the previous release, outside the vault. |
-| none (new) | Mac setup | M1, M2, M3 | New setup steps: Core and Typora versions, helper removed, Favorites 0.5.1 installed. |
+| none (new) | Mac setup | M1, M2, M3 | New setup steps: Core and Typora versions, helper removed, Favorites 0.5.2 installed. |
 | none (new) | Browse lists a folder after a thirty-second wait, Mac | M8 | New step. It confirms the sixty-second wait, which 0.5.0 did not have. |
 | none (new) | Names with #, ? and % on the Mac choosers | M33 | New step. |
-| none (new) | Browse refresh after switching apps while a prompt waits, Mac | M9 | New step. It checks the Browse refresh fix: one prompt per folder, and the folder lists. It needs a build that has the fix. |
+| none (new) | Browse refresh after switching apps while a prompt waits, Mac | M9 | New step. It checks the Browse refresh fix: one prompt per folder, and the folder lists. 0.5.2 is the first release with the fix. |
 | none (new) | Setup for the Mac typed-path steps | M34 | New setup step: a disposable `Synthetic Notes` folder with a `Plan.md`. |
 | none (new) | Two windows sharing Favorites, Windows | W74 to W78 | From the two-window bullet in README.md, which had no recorded result. |
 | none (new) | Browse basics on the Mac | M48 to M56 | From README Browse steps 1 to 8 and 15, which have never run on macOS. Steps 12 to 14 were already M27 to M29. |
