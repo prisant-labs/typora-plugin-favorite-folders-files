@@ -141,7 +141,7 @@ These are steps 23 to 27 of [README.md, "Browse"](README.md#browse), plus the id
 
 ### The update pill (was Part G, 0.1.4)
 
-Run this section last. It uses a **global** install and a folder without its own `.typora` settings. The vault copy from the install steps overrides a global install of the same ID, so the two steps below keep the vault out of this section.
+Run this section after every earlier section. Only the two-window steps come after it, because they need its global install. It uses a **global** install and a folder without its own `.typora` settings. The vault copy from the install steps overrides a global install of the same ID, so the two steps below keep the vault out of this section.
 
 The first run of this section is a **real update**. It installs the previous Marketplace release, meaning the release before the newest one, as a global install. It then updates to the newest release through the pill, the way a user would. A real update can only test the newest published release, so it is done once per release; repeats and unreleased builds use the faked manifest. As of 2026-12-14 the Marketplace lists 0.5.1 as the newest release, so the previous release is the one before 0.5.1.
 
@@ -161,6 +161,20 @@ Core's update deletes the plugin folder before it downloads, and a failed downlo
 | W71 | In the second window, add or move a Favorite before restarting it. | It keeps working on the old version until it restarts. | [ ] |
 | W72 | Optional: repeat from an older install with the faked-manifest method, but start the update from the **settings page** pill. | Record what Core's settings window shows after Core unloads the Favorites tab. | [ ] |
 | W73 | Optional: with the faked-manifest method, turn off **Check for updates automatically**, reinstall the older version, and open the panel. | No pill appears until you open Core's **Installed Plugins** or **Plugin Marketplace** tab and return. | [ ] |
+
+### Two windows sharing Favorites (from the README checklist)
+
+Every Typora window of one profile shares the same Favorites record. A save in one window shows in the other within a few seconds. A save that collides with a change made in the other window is refused with a message, and the editor keeps its draft. These steps carry the two-window bullet from [README.md](README.md), which has never had a recorded result.
+
+These steps come last because they need the global install from the update pill section. A window on `test/vault` loads the vault copy instead, so keep both windows on folders outside `test/vault`. If you ran W73, update to the newest release again first.
+
+| # | Do this | Expect | Result |
+|---|---|---|---|
+| W74 | Open a folder outside `test/vault`. Open a second Typora window with **File → New Window**, and open another folder outside `test/vault` in it. Open the Favorites panel in both windows. | Both windows show the same groups and Favorites. | [ ] |
+| W75 | In the first window, add a Favorite to a group and **Save**. In the second window, open **Manage groups** with the grid button, create a group named `Window B group`, and **Save**. | Both saves succeed. Within a few seconds, each window shows the new Favorite and the new group. | [ ] |
+| W76 | Set **Groups** to **Custom**, and wait about three seconds so the other window picks it up. Open **Manage groups** in both windows. In the first window, move a group up one place and **Save**. In the second window, move a different group and **Save**. | The second save is refused with a message that the group order changed after the editor opened. The editor stays open with its move still in place. Cancel it. | [ ] |
+| W77 | In the second window, open **Add Favorite**, choose a file that is not a Favorite yet, and pick `Window B group` under **Save in group**, but do not save. In the first window, open **Manage groups**, delete `Window B group`, confirm with **Delete group**, and **Save**. Then click **Save** in the second window. | The second save is refused with a message that the destination group was deleted. The draft still holds the chosen file. Cancel it. | [ ] |
+| W78 | Set **Items** to **Custom**, and wait about three seconds. In the second window, open the **⋯** menu of a group that holds at least two Favorites, choose **Arrange Favorites**, and move a Favorite, but do not save. In the first window, open the **⋯** menu of a Favorite in that same group and choose **Remove from Favorites**. Then click **Save** in the second window. | The second save is refused with a message, and the editor keeps the arranged order. The removed Favorite does not come back. Cancel it, and close the second window. | [ ] |
 
 ## Mac pass
 
@@ -205,7 +219,7 @@ Favorites' **Browse** runs its own quoted `/bin/ls` for each folder it lists, an
 | M9 | First collapse the folders you expanded in M6 to M8. Expand another folder in **Browse**. While its **Run Command** prompt is waiting, do not answer it. Wait about ten seconds, then switch to another app and back to Typora. Then click **Run Command**. | Typora shows only one prompt for that folder, and answering it lists the folder. Count only prompts whose command names that folder. Switching away and back does not add a second prompt for the same folder. This needs a build with the Browse refresh fix, as the note at the start of this pass explains. | [ ] |
 | M10 | Run the [Browse listing probe](README.md#browse-listing-probe-macos), and copy its report here or into the pull request that records this part. | The report ends with `RESULT: PASS` or `RESULT: FAIL`. Either answer is useful: it decides whether Browse can list folders without a shell. | [ ] |
 
-Record the Typora version and whether the helper was installed. A copy of the M4 and M48 counts is also useful on [Core issue 116 (macOS shell prompts)](https://github.com/typora-community-plugin/typora-community-plugin/issues/116).
+Record the Typora version and whether the helper was installed. A copy of the M4 and M57 counts is also useful on [Core issue 116 (macOS shell prompts)](https://github.com/typora-community-plugin/typora-community-plugin/issues/116).
 
 ### Favorites on the Mac (was Part H)
 
@@ -265,13 +279,29 @@ These steps repeat W47 to W56 on macOS. The **Browse** tab shows **Home** and **
 | M46 | Restart Typora once, after M45. | The root order is kept. | [ ] |
 | M47 | Open the Favorites panel, select some text in the search box, and wait ten seconds without touching anything. | The selection stays. Nothing in the panel flickers or jumps, and no prompt appears. | [ ] |
 
+### Browse basics on the Mac (from the README Browse steps)
+
+These steps carry README Browse steps 1 to 8 and 15, which have never run on macOS. Steps 12 to 14 are already M27 to M29. They reuse `~/Documents/Synthetic Notes` from M34. Click **Run Command** for every `/bin/ls` prompt, and record the count where a step asks for it. Keep your real user name out of the Result column.
+
+| # | Do this | Expect | Result |
+|---|---|---|---|
+| M48 | In **Browse**, collapse every expanded row. Restart Typora, open the Favorites panel, and click **Browse**. | **Home**, **Volumes** and the roots show, all collapsed. No `/bin/ls` prompt appears until you expand a row. | [ ] |
+| M49 | Open a folder in Typora that is not a Browse root. On **Manage Browse roots**, click **Add current folder: …** and **Save**. | The open folder appears after your other roots. Home and Volumes may still follow it. | [ ] |
+| M50 | In Terminal, run `mkdir -p ~/Documents/"Synthetic Notes"/Drafts ~/Documents/"Synthetic Notes"/.hidden`, then `touch ~/Documents/"Synthetic Notes"/Drafts/Draft.md ~/Documents/"Synthetic Notes"/notes.txt`. Make `Synthetic Notes` a root if it is not one yet. Expand it, or collapse it and expand it again if it was already expanded, and then expand **Drafts**. | `Synthetic Notes` lists **Drafts** before `Plan.md`. Neither `.hidden` nor `notes.txt` appears. **Drafts** lists `Draft.md`. | [ ] |
+| M51 | Make sure Typora has a folder other than `Synthetic Notes` open. Click `Plan.md` in Browse. | The file opens. Record whether Typora's own file tree moves to `Synthetic Notes`. Browse stays as it was, with the same rows expanded. | [ ] |
+| M52 | Open the **⋯** (More) menu of `Synthetic Notes` in Browse and choose **Open in Typora**. | Typora's own file tree switches to `Synthetic Notes`. | [ ] |
+| M53 | Keep `Synthetic Notes` expanded, and stay in Typora for at least five seconds. In Terminal, run `touch ~/Documents/"Synthetic Notes"/Added.md`, then switch back to Typora. | `Added.md` appears in Browse within a few seconds. Browse reads folders again at most once every five seconds, so if it does not appear, switch away and back after five seconds, and record that you had to. Record how many prompts appeared and how many folders were expanded. | [ ] |
+| M54 | Restart Typora, open **Browse**, and keep it showing. | The roots, and which folders were expanded, are kept. Record how many prompts appeared and how many folders were expanded. | [ ] |
+| M55 | In Terminal, run `mkdir ~/Documents/"Synthetic Notes"/Many && cd ~/Documents/"Synthetic Notes"/Many && for i in $(seq 1 500); do touch "note-$i.md"; done`. Switch back to Typora and click **Run Command** for each prompt. If **Many** does not appear under `Synthetic Notes`, collapse `Synthetic Notes` and expand it again. Then expand **Many** and click **Run Command**. | Record how many seconds pass between the click and the full list. Scroll to the end: all 500 notes are there. | [ ] |
+| M56 | Optional, with the 0.1.4 `plugin.zip` installed in one folder's own `.typora` plugins folder: open that folder in a second window, so that window runs 0.1.4. Then click **Browse** in a newer window. | The 0.1.4 window keeps showing and editing its Favorites without an error. | [ ] |
+
 ### Install the helper and count again (was step 2.5, moved to the end)
 
 This step comes last on purpose. The steps above expect `/bin/ls` prompts without the helper, so the helper goes in only now.
 
 | # | Do this | Expect | Result |
 |---|---|---|---|
-| M48 | Optional: install the helper as its guide describes, restart Typora, and repeat M4 and M6. | Record both counts with the helper. Core's own prompts should drop to one or none; the Browse prompts are expected to stay. | [ ] |
+| M57 | Optional: install the helper as its guide describes, restart Typora, and repeat M4 and M6. | Record both counts with the helper. Core's own prompts should drop to one or none; the Browse prompts are expected to stay. | [ ] |
 
 ## Coverage table
 
@@ -289,11 +319,11 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | 1.8 | Search for favorites, then clear the search | W11 | Needs Favorites installed, so the install steps come first. |
 | 1.9 | Hover the + next to a command that has no hotkey | W12 | Carried over unchanged apart from step numbers. |
 | 1.10 | Type a search on Hotkey | W13 | Runs early in the Windows pass, while Favorites is not mid-test. |
-| 2.1 | Quit Typora completely, then start it and open a folder | M4 | Carried over on the Mac. Repeated with the helper in M48. |
+| 2.1 | Quit Typora completely, then start it and open a folder | M4 | Carried over on the Mac. Repeated with the helper in M57. |
 | 2.2 | Open the Favorites panel on Favorites, then on Recent | M5 | Carried over unchanged apart from step numbers. |
-| 2.3 | Switch to Browse and expand one folder, then a second one | M6 | Carried over on the Mac. Repeated with the helper in M48. |
+| 2.3 | Switch to Browse and expand one folder, then a second one | M6 | Carried over on the Mac. Repeated with the helper in M57. |
 | 2.4 | Expand a third folder and wait before clicking Run Command | M7 | Browse listing timeout step. The wait and the give-up point now say sixty seconds instead of ten, because the build that ships as 0.5.1 waits sixty seconds. The Expect cell also points to the build note at the start of the Mac pass. |
-| 2.5 | Optional: install the helper as its guide describes, resta... | M48 | Moved to the end of the Mac pass, after the former Part H steps, because those expect `/bin/ls` prompts without the helper. |
+| 2.5 | Optional: install the helper as its guide describes, resta... | M57 | Moved to the end of the Mac pass, after the former Part H steps, because those expect `/bin/ls` prompts without the helper. |
 | 2.6 | Run the Browse listing probe | M10 | Carried over unchanged apart from step numbers. |
 | A1 | Download plugin.zip from the 0.5.0 release | W1 | Carried over unchanged apart from step numbers. |
 | A2 | Make sure test/vault/.typora/plugins.json contains {"prisa... | W2 | Carried over unchanged apart from step numbers. |
@@ -379,6 +409,8 @@ Every one of the 92 old steps appears below with its new step. No step was delet
 | none (new) | Names with #, ? and % on the Mac choosers | M33 | New step. |
 | none (new) | Browse refresh after switching apps while a prompt waits, Mac | M9 | New step. It checks the Browse refresh fix: one prompt per folder, and the folder lists. It needs a build that has the fix. |
 | none (new) | Setup for the Mac typed-path steps | M34 | New setup step: a disposable `Synthetic Notes` folder with a `Plan.md`. |
+| none (new) | Two windows sharing Favorites, Windows | W74 to W78 | From the two-window bullet in README.md, which had no recorded result. |
+| none (new) | Browse basics on the Mac | M48 to M56 | From README Browse steps 1 to 8 and 15, which have never run on macOS. Steps 12 to 14 were already M27 to M29. |
 
 ## Holding section: proposed retirements (JP to decide)
 
@@ -388,4 +420,6 @@ A step that this page no longer carries would be kept here word for word, so tha
 
 **Decided on 2026-12-14.** The update pill checks first run a real update, from the previous release to the newest, and keep the faked-manifest method for repeat runs. The Mac pass gained the typed-path steps (M34 to M37) and the Browse roots and settings steps (M38 to M47), without the new-group error-message steps. A step with an F or S result stays in place, gets a GitHub issue, and links that issue from its Result.
 
-1. Should the passes take in the native checks that exist only in [README.md](README.md), such as the remaining Browse steps, the Windows Recent bridge checks and two-window sharing?
+**Decided on 2026-12-15.** The passes take in only the README checks for shipped behaviour that has never run in Typora: the two-window sharing checks (W74 to W78) and the macOS Browse basics (M48 to M56). The rest of [README.md](README.md) stays as the regression checklist for a release.
+
+No question is open.

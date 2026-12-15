@@ -99,6 +99,7 @@ Keep real paths, screenshots and native history in local-only receipts.
   conflict on the same group order, delete a destination while another draft
   is open, and remove an item while another editor arranges it. Independent
   changes survive; incompatible changes report a conflict and retain the draft.
+  The Windows pass in [OPEN-CHECKS.md](OPEN-CHECKS.md) carries this as W74 to W78.
 - Verify the actual IndexedDB origin/profile sharing across windows and vaults.
   Synthetic transaction tests do not establish global sharing in Typora.
 - Review light/dark at 280px and 340px, larger text, long group names and duplicate
@@ -329,6 +330,8 @@ command through Typora's `controller.runCommand` bridge on macOS. The Windows
 path has run in Typora: the maintainer used the 0.2.0 release archive in Typora
 1.14.10 with Core 2.10.23 on 2026-10-19, without recording each step. The macOS
 path has not run in Typora yet. Use disposable folders with synthetic names.
+The Mac pass in [OPEN-CHECKS.md](OPEN-CHECKS.md) carries the macOS run of
+steps 1 to 8 and 12 to 15, as M27 to M29 and M48 to M56.
 
 On both platforms:
 
