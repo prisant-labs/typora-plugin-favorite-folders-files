@@ -98,7 +98,9 @@ changes the preview page's fingerprint. To update npm packages by hand:
 `pnpm.overrides` in `package.json` moves the `minimatch` under `readdir-glob` to
 a patched version, because `archiver` 8 still asks for an older one. `pack.js`
 never uses `archiver`'s glob feature. Remove the override once `archiver` asks
-for a patched version itself.
+for a patched version itself. The other overrides hold build and test packages at
+or above the version that cleared a security advisory. Remove one once its parent
+asks for that version.
 
 ## Issues and security reports
 
