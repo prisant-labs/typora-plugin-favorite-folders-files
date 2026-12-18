@@ -150,7 +150,9 @@ request.
 2. **Open a "Release X.Y.Z" pull request** that:
    - sets the version in `package.json` and `src/manifest.json`;
    - updates the expected version in `test/foundation/metadata.test.ts`;
-   - updates `INSTALLED` in `prototype/main.ts`;
+   - updates `INSTALLED` in `prototype/main.ts`, and moves the version in its
+     `update-available` sample to the next patch, so the preview still offers
+     an update;
    - renames `## Unreleased` in the changelog to `## X.Y.Z (YYYY-MM-DD)`;
    - regenerates the preview page and the screenshots, since the settings
      image shows the version.
